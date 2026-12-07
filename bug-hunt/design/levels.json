@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "beats": [
+    { "id": "req", "kind": "teach", "intendedDifficulty": 1, "newConcepts": ["Static testing finds defects before code exists", "Risk = likelihood × impact"], "rules": ["K10", "K19", "K3"], "goal": "Review specs and stories; learn the plan → analysis → design → execution loop." },
+    { "id": "comp", "kind": "practise", "intendedDifficulty": 2, "newConcepts": ["Black-box techniques pick test data", "White-box coverage"], "rules": ["K11", "K12", "K15", "K1"], "goal": "Expose component defects with EP, BVA, branch coverage and static analysis." },
+    { "id": "cint", "kind": "practise", "intendedDifficulty": 2, "newConcepts": ["Interfaces between components", "Decision tables and states"], "rules": ["K8", "K13", "K14", "K9"], "goal": "Find defects that only appear when components talk." },
+    { "id": "sys", "kind": "twist", "intendedDifficulty": 3, "newConcepts": ["Non-functional quality characteristics", "Late requirement defects return"], "rules": ["K3", "K16", "K5"], "goal": "Whole-system testing; unreviewed spec defects come back costlier." },
+    { "id": "sint", "kind": "practise", "intendedDifficulty": 3, "newConcepts": ["External system interfaces"], "rules": ["K8", "K16", "K21"], "goal": "Test the bank's connections to card network, credit bureau and SMS gateway." },
+    { "id": "acc", "kind": "climax", "intendedDifficulty": 4, "newConcepts": ["Validation and the absence-of-defects fallacy"], "rules": ["K6", "K1", "K20"], "goal": "Validate with users and regulators, then go live." }
+  ],
+  "sessionMinutes": 25
+}

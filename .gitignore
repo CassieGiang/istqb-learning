@@ -1,0 +1,4 @@
+node_modules/
+.ga-tmp/
+qa/
+.DS_Store

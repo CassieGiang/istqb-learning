@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug Hunt</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" data-ga-world data-ga-world-surface data-ga-art-stage>
+  <header id="mast" class="ga-hud" data-ga-hud="critical">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 44 14v20L24 45 4 34V14z" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><circle cx="24" cy="24" r="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><path d="M24 15v18M15 24h18" stroke="var(--ink)" stroke-width="3"/></svg>
+      <div><h1 data-ga-copy="title">Bug Hunt</h1><p>Kestrel Bank · Release 4.2</p></div>
+    </div>
+    <ol id="track" aria-label="Test levels"></ol>
+    <div id="stats"></div>
+    <button type="button" class="ga-button setting" id="pause" data-ga-ui="pause">Pause</button>
+  </header>
+    <section id="panel" data-ga-world-surface aria-live="polite"></section>
+  <aside id="side"></aside>
+  <footer id="tray"></footer>
+  <section id="ready" class="ga-menu" data-ga-run-ready role="dialog" aria-modal="true" aria-labelledby="ready-title" hidden>
+    <h2 id="ready-title" data-ga-copy="title">Bug Hunt</h2>
+    <p class="goal" data-ga-goal>Get release 4.2 through six test levels to go-live with release confidence intact and few defects escaping.</p>
+    <p id="rules">Each level, pick a test condition, play the technique card that exposes it, then choose the test input. Hours are limited, so test by risk. Keys 1–6 choose, Esc pauses.</p>
+    <button type="button" class="ga-button" data-primary data-ga-ui="start" id="start">Start the release</button>
+  </section>
+  <section id="menu" class="ga-menu" hidden>
+    <h2>Paused</h2>
+    <button type="button" class="ga-button" data-ga-ui="resume" id="resume">Resume</button>
+    <button type="button" class="ga-button" data-ga-ui="reset" id="reset">Restart</button>
+  </section>
+  <section id="end" class="ga-menu" hidden><div id="end-body"></div><button type="button" class="ga-button" data-ga-ui="reset" id="end-reset" hidden>Back to start</button></section>
+</main>
+<script src="ga-kernel.js"></script>
+<script src="content.js"></script>
+<script src="rules.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

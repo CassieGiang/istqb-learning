@@ -1,0 +1,59 @@
+{
+  "id": "bug-hunt",
+  "title": "Bug Hunt",
+  "tagline": "Release night at a bank test lab: pick the technique that exposes each defect before go-live.",
+  "version": "0.1.0",
+  "engine": "plain",
+  "genre": "Card roguelite",
+  "workflow": "card-roguelite",
+  "entry": "game/index.html",
+  "domain": "software testing (ISTQB CTFL v4.0.1)",
+  "knowledgeGoal": "Choose the test technique, test level and timing that expose each defect at the lowest cost, following the ISTQB CTFL v4.0.1 syllabus.",
+  "minutes": 25,
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "platforms": [
+    "desktop"
+  ],
+  "i18n": {
+    "locales": [
+      "en"
+    ],
+    "default": "en"
+  },
+  "claims": {
+    "knowledge": true,
+    "agents": false
+  },
+  "style": {
+    "pack": "bold-comic"
+  },
+  "look": {
+    "style": "bold-comic",
+    "dimension": "2d",
+    "camera": "Comic page: one large panel per defect, speech-balloon failures, card hand along the bottom",
+    "palette": [
+      "#e3a94b",
+      "#ffe174",
+      "#241f3a",
+      "#842950",
+      "#ffffff",
+      "#a7353a",
+      "#20584d",
+      "#553061",
+      "#c7709f"
+    ],
+    "conceit": "bank test lab"
+  },
+  "art": {
+    "line": "code"
+  },
+  "onboarding": {
+    "firstAction": "plan-0"
+  },
+  "notext": {
+    "textDriven": true
+  }
+}

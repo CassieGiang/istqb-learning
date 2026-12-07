@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "rule",
+      "lo": "FL-1.3.1",
+      "statement": "A test with the wrong technique passes while the defect remains; residual defects can still escape at go-live.",
+      "concept": "Testing shows the presence, not the absence, of defects (principle 1).",
+      "misconception": "A passing test means there is no defect.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-1.3.1",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K2",
+      "kind": "rule",
+      "lo": "FL-1.3.1",
+      "statement": "Each level's hour budget cannot cover every queued test condition; leftovers become residual risk.",
+      "concept": "Exhaustive testing is impossible (principle 2).",
+      "misconception": "With enough effort you can test everything.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-1.3.1",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K3",
+      "kind": "rule",
+      "lo": "FL-1.3.1",
+      "statement": "Unreviewed requirement defects return in system testing with impact +1 and +2 h cost.",
+      "concept": "Early testing saves time and money (principle 3); defects in earlier work products lead to defects in later ones (FL-1.2.3).",
+      "misconception": "Spec problems can be fixed just as cheaply later.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-1.3.1",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K4",
+      "kind": "rule",
+      "lo": "FL-1.3.1",
+      "statement": "Each defect found raises the likelihood of later defects in the same module, which are drawn first.",
+      "concept": "Defects cluster together (principle 4).",
+      "misconception": "Defects are spread evenly.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-1.3.1",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K5",
+      "kind": "rule",
+      "lo": "FL-1.3.1",
+      "statement": "A technique used twice already costs +1 h until a retrospective refreshes test data.",
+      "concept": "Tests wear out (principle 5).",
+      "misconception": "Repeating the same tests keeps finding new defects.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-1.3.1",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K6",
+      "kind": "rule",
+      "lo": "FL-1.3.1",
+      "statement": "If the acceptance sign-off is not validated by intended users, the release fails even with zero open defects.",
+      "concept": "Absence-of-defects fallacy (principle 7).",
+      "misconception": "No open defects means the system is fit for use.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-1.3.1",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K7",
+      "kind": "rule",
+      "lo": "FL-1.2.3",
+      "statement": "Encounters show the failure (symptom); finding the defect requires the right technique and test data.",
+      "concept": "Error → defect → failure; root cause.",
+      "misconception": "The failure is the defect.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-1.2.3",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K8",
+      "kind": "rule",
+      "lo": "FL-2.2.1",
+      "statement": "Each level has its own test object and typical defects; interface defects need integration tests, external ones need system integration tests, validation needs acceptance tests.",
+      "concept": "Five test levels.",
+      "misconception": "All defects can be found at any level the same way.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-2.2.1",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K9",
+      "kind": "rule",
+      "lo": "FL-2.2.3",
+      "statement": "After a fix, confirmation testing catches failed fixes; only regression testing catches side effects. Untested side effects may escape.",
+      "concept": "Confirmation vs regression testing.",
+      "misconception": "Retesting the failed test proves nothing else broke.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-2.2.3",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K10",
+      "kind": "rule",
+      "lo": "FL-3.1.3",
+      "statement": "Before code exists only static testing (review, ATDD, static analysis) can find defects.",
+      "concept": "Static vs dynamic testing.",
+      "misconception": "You need running code to find defects.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-3.1.3",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K11",
+      "kind": "rule",
+      "lo": "FL-4.2.1",
+      "statement": "Equivalence partitioning: one value per (valid or invalid) partition covers it.",
+      "concept": "EP coverage.",
+      "misconception": "Testing more values in a covered partition improves EP coverage.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-4.2.1",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K12",
+      "kind": "rule",
+      "lo": "FL-4.2.2",
+      "statement": "2-value BVA uses boundary + nearest neighbour; 3-value adds both neighbours and can expose defects 2-value misses.",
+      "concept": "BVA coverage.",
+      "misconception": "BVA picks values from the middle of a range.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-4.2.2",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K13",
+      "kind": "rule",
+      "lo": "FL-4.2.3",
+      "statement": "Each feasible decision-table column is a coverage item; n Boolean conditions give 2^n columns before collapsing.",
+      "concept": "Decision table testing.",
+      "misconception": "Testing a few combinations covers the rules.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-4.2.3",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K14",
+      "kind": "rule",
+      "lo": "FL-4.2.4",
+      "statement": "Invalid transitions must be tested; leaving a final state is a defect.",
+      "concept": "State transition testing.",
+      "misconception": "Only valid transitions need tests.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-4.2.4",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K15",
+      "kind": "rule",
+      "lo": "FL-4.3.1/FL-4.3.2",
+      "statement": "Statement coverage = executed/total; 100% branch implies 100% statement, not vice versa.",
+      "concept": "White-box coverage.",
+      "misconception": "100% statement coverage tests every branch.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-4.3.1/FL-4.3.2",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K16",
+      "kind": "rule",
+      "lo": "FL-4.4",
+      "statement": "Experience-based techniques (error guessing, exploratory with a charter, checklist-based) fit poor specs and known problem areas.",
+      "concept": "Experience-based techniques.",
+      "misconception": "Experience-based testing is unstructured guessing.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-4.4",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K17",
+      "kind": "rule",
+      "lo": "FL-4.5",
+      "statement": "Testable acceptance criteria (Given/When/Then) and ATDD tests are written before development.",
+      "concept": "Collaboration-based approaches.",
+      "misconception": "Acceptance criteria can be vague.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-4.5",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K18",
+      "kind": "rule",
+      "lo": "FL-5.1.4",
+      "statement": "Correct three-point or ratio estimate gives +2 h; wrong −1 h. E=(a+4m+b)/6, SD=(b−a)/6.",
+      "concept": "Estimation techniques.",
+      "misconception": "The most likely value is the estimate.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-5.1.4",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K19",
+      "kind": "rule",
+      "lo": "FL-5.2.1",
+      "statement": "Risk level = likelihood × impact is shown for each condition; escape chance at go-live grows with likelihood and damage with impact.",
+      "concept": "Risk level.",
+      "misconception": "All features deserve equal testing.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-5.2.1",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K20",
+      "kind": "rule",
+      "lo": "FL-5.5.1",
+      "statement": "A complete defect report (+1 confidence) vs incomplete, debugging, or severity/priority swapped (−1).",
+      "concept": "Defect report content.",
+      "misconception": "Severity and priority are the same thing.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-5.5.1",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K21",
+      "kind": "rule",
+      "lo": "FL-6.2.1",
+      "statement": "Automating regression cuts retest cost but scripts break once on a UI change (maintenance).",
+      "concept": "Benefits and risks of test automation.",
+      "misconception": "Automation is free once written.",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-6.2.1",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K22",
+      "kind": "rule",
+      "lo": "FL-5.1.3/5.1.6/5.1.7/5.2.2/1.2.2/1.4.1/1.5.3/2.1.3/2.3.1",
+      "statement": "Planning events at each level ask about entry criteria, pyramid, quadrants, project vs product risk, QA vs testing, test activities, independence, test-first, maintenance triggers; right +2 h, wrong −1 h.",
+      "concept": "Chapter 1, 2 and 5 concepts.",
+      "misconception": "—",
+      "source": "ISTQB CTFL Syllabus v4.0.1 (2024-09-15), FL-5.1.3/5.1.6/5.1.7/5.2.2/1.2.2/1.4.1/1.5.3/2.1.3/2.3.1",
+      "accuracy": "simplified",
+      "dependsOn": []
+    }
+  ]
+}
