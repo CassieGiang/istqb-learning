@@ -174,3 +174,33 @@ button:focus-visible { outline: 0.25rem solid var(--accent); outline-offset: 0.1
 .principles { display: grid; grid-template-columns: 1fr; gap: 0.125rem; }
 .principles li { border: 0; padding: 0.0625rem 0.375rem; border-left: 0.25rem solid var(--ink); }
 #side .box:first-child { padding-bottom: 0.625rem; }
+.lesson { display: grid; gap: 0.5rem; font-size: 1.0625rem; max-width: 62rem; }
+.lesson p { margin: 0; }
+.lesson p.li, #codex p.li { position: relative; padding-left: 1.25rem; }
+.lesson p.li::before, #codex p.li::before { content: ''; position: absolute; left: 0.25rem; top: 0.55em; width: 0.5rem; height: 0.5rem; background: var(--accent); }
+.example { margin: 0; padding: 0.625rem 0.875rem; border: 3px dashed var(--ink); background: var(--paper); }
+.verdict { padding: 0.625rem 0.875rem; border: 3px solid var(--ink); background: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
+.verdict.good { border-left: 0.75rem solid var(--success); }
+.verdict.bad { border-left: 0.75rem solid var(--danger); }
+[data-primary-opt] { background: var(--accent) !important; color: var(--on-accent); }
+.side-btn.hint { border-style: solid; background: var(--surface); }
+#codex { width: min(60rem, 94vw); max-height: 88vh; z-index: 12; }
+.codex-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+#codex h3 { margin: 1rem 0 0.375rem; font: 1.375rem/1.1 var(--f-display); }
+#codex h3 small { font: 0.875rem var(--f-text); }
+#codex details { margin: 0.25rem 0; padding: 0.375rem 0.625rem; border: 2px solid var(--ink); background: var(--paper); }
+#codex summary { cursor: pointer; font-weight: 700; }
+#codex details p { margin: 0.375rem 0; }
+#mast { flex-wrap: wrap; row-gap: 0.375rem; }
+#track { order: 5; flex: 1 0 100%; }
+#track li { padding: 0.25rem 0.5rem; }
+.brand { flex: 1 1 auto; }
+#stage.reading { grid-template: "mast" auto "panel" minmax(0, 1fr) "tray" auto / minmax(0, 1fr); }
+#stage.reading #side { display: none; }
+#stage.reading .lesson { columns: 2 24rem; column-gap: 2rem; display: block; }
+#stage.reading .lesson p { margin: 0 0 0.5rem; break-inside: avoid; }
+.principles { grid-template-columns: 1fr 1fr; column-gap: 0.375rem; }
+.principles li { font-size: 0.875rem; line-height: 1.25; }
+#side { overflow: auto; }
+.feed { overflow: visible; }
+[data-primary-opt] .prompt, [data-primary-opt] small { color: var(--on-accent) !important; }

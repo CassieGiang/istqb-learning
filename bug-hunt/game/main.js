@@ -8,7 +8,7 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const MODULE_INK = { Payments: '#842950', Cards: '#553061', Savings: '#20584d', Loans: '#a7353a', Notifications: '#c7709f', Accounts: '#3c3a5c', 'Online banking': '#9b4d79', 'Mobile app': '#2e6b8a', Operations: '#6b5a2e' };
-  const PRINCIPLES = ['Presence, not absence', 'Exhaustive is impossible', 'Early testing saves', 'Defects cluster', 'Tests wear out', 'Context dependent', 'Absence-of-defects fallacy'];
+  const PRINCIPLES = ['Presence, not absence', 'Exhaustive impossible', 'Early testing saves', 'Defects cluster', 'Tests wear out', 'Context dependent', 'No-defects fallacy'];
   const riskClass = (n) => (n >= 15 ? 'hi' : n >= 9 ? 'md' : '');
 
   // A comic beetle: body, head, six legs, halftone shadow plane, one light edge. Spec defects carry a page.
@@ -33,9 +33,9 @@
     $('#track').innerHTML = C.LEVELS.map((l, i) => `<li class="${i < S.level || S.mode === 'done' ? 'done' : i === S.level ? 'now' : ''}" ${i === S.level ? 'aria-current="step"' : ''}>${esc(l.short)}</li>`).join('');
     const budget = C.LEVELS[S.level].budget + (S.up.budget ? 2 : 0) + 2;
     $('#stats').innerHTML = `
-      <div class="stat"><b>${S.hours} h</b><div class="meter"><i style="width:${Math.min(100, (S.hours / budget) * 100)}%"></i></div><span>Test hours</span></div>
+      <div class="stat"><b>${S.mode === 'choose' || S.mode === 'lesson' ? '–' : S.hours + ' h'}</b><div class="meter"><i style="width:${Math.min(100, (S.hours / budget) * 100)}%"></i></div><span>Test hours</span></div>
       <div class="stat"><b>${Math.max(0, S.conf)}</b><div class="meter conf"><i style="width:${Math.min(100, (Math.max(0, S.conf) / 14) * 100)}%"></i></div><span>Confidence</span></div>
-      <div class="stat"><b>${S.caught.length}</b><span>Found</span></div>
+      ${S.learn ? `<div class="stat"><b>${S.quiz.right}/${S.quiz.total}</b><span>Lesson checks</span></div>` : ''}<div class="stat"><b>${S.caught.length}</b><span>Found</span></div>
       <div class="stat"><b>${S.residual.length}</b><span>Residual risk</span></div>`;
   }
 
@@ -53,7 +53,21 @@
   function panel(S) {
     const lv = C.LEVELS[S.level];
     const p = $('#panel');
-    if (S.mode === 'plan') {
+    if (S.mode === 'choose') {
+      p.innerHTML = `<span data-ga-world-surface class="step">Release 4.2 · Kestrel Bank test lab</span>
+        <div class="panel-head"><div><h2>How do you want to play?</h2></div></div>
+        <div class="scene">${bug('#842950', false)}<div data-ga-world-surface class="balloon"><span class="kind">Choose</span><div><b>Learn from zero</b> teaches the whole ISTQB Foundation syllabus as you go: a short lesson before each test level, then you use it on real bank defects with free hints. <b>Exam drill</b> skips the lessons and hints. Use it to check yourself.</div></div></div>`;
+    } else if (S.mode === 'lesson') {
+      const lesson = V.LESSONS[S.level]; const pg = lesson.pages[S.lesson.page];
+      const done = S.lesson.answered !== null;
+      const ok = done && S.lesson.answered === pg.check.right;
+      p.innerHTML = `<span data-ga-world-surface class="step">Lesson ${S.level + 1} · ${esc(lesson.chapter)} · page ${S.lesson.page + 1} of ${lesson.pages.length}</span>
+        <div class="panel-head"><div><h2>${esc(pg.title)}</h2><div class="chips"><span class="chip">${esc(pg.lo)}</span><span class="chip">Next level: ${esc(lv.name)}</span></div></div></div>
+        <div class="lesson">${pg.body.map((b) => b.startsWith('• ') ? `<p class="li">${esc(b.slice(2))}</p>` : `<p>${esc(b)}</p>`).join('')}</div>
+        <div data-ga-world-surface class="example"><b>At Kestrel Bank:</b> ${esc(pg.example)}</div>
+        <p data-ga-world-surface class="question">Check: ${esc(pg.check.q)}</p>
+        ${done ? `<div class="verdict ${ok ? 'good' : 'bad'}"><b>${ok ? 'Correct.' : 'Not quite. Answer: ' + esc(pg.check.items[pg.check.right]) + '.'}</b> ${esc(pg.check.why)}</div>` : ''}`;
+    } else if (S.mode === 'plan') {
       const ev = C.EVENTS.find((e) => e.id === S.event);
       p.innerHTML = `<span data-ga-world-surface class="step">Test planning · ${esc(lv.name)}</span>
         <div class="panel-head"><div><h2>${esc(ev.title)}</h2><div class="chips"><span class="chip">${esc(lv.budget + (S.up.budget ? 2 : 0))} h budgeted</span><span class="chip">Right call +2 h · wrong −1 h</span></div></div></div>
@@ -91,6 +105,19 @@
     const t = $('#tray');
     let n = 0;
     const key = () => `<span class="key">${++n}</span>`;
+    if (S.mode === 'choose') {
+      t.innerHTML = `<button type="button" class="opt w" data-ga-world-surface data-ga-action="mode-learn">${key()}<span>Learn from zero<small>Lessons before each level, free hints, gentler penalties. About 60–90 minutes.</small></span></button>
+        <button type="button" class="opt w" data-ga-world-surface data-ga-action="mode-play">${key()}<span>Exam drill<small>Straight into the release. No lessons or hints. About 25 minutes.</small></span></button>`;
+      return;
+    }
+    if (S.mode === 'lesson') {
+      const pg = V.LESSONS[S.level].pages[S.lesson.page];
+      t.innerHTML = (S.lesson.answered === null
+        ? S.order.map((ix, i) => `<button type="button" class="opt w" data-ga-world-surface data-ga-action="quiz-${i}">${key()}<span>${esc(pg.check.items[ix])}</span></button>`).join('')
+        : `<button type="button" class="opt w" data-primary-opt data-ga-world-surface data-ga-action="lesson-next">${key()}<span>${S.lesson.page + 1 < V.LESSONS[S.level].pages.length ? 'Next page →' : 'Start the level →'}<small>${esc(V.LESSONS[S.level].title)}</small></span></button>`) +
+        `<button type="button" data-ga-world-surface class="side-btn" data-ga-action="lesson-skip"><b>Skip</b>straight to the level</button>`;
+      return;
+    }
     if (S.mode === 'card') {
       const q = V.cur(S);
       t.innerHTML = S.hand.map((id) => {
@@ -99,11 +126,12 @@
           <span class="top"><span>${esc(c.tag)}</span><span class="cost ${cost > c.cost ? 'up' : ''}">${cost}</span></span>
           <h4>${esc(c.name)}</h4><p>${esc(c.tip)}</p>
           <span class="foot">${key()}<span class="${worn ? 'worn' : ''}">${worn ? 'Worn +1 h' : esc(c.lo)}</span></span></button>`;
-      }).join('') + `<button type="button" data-ga-world-surface class="side-btn" data-ga-action="back"><b>Back</b>to the conditions</button>`;
+      }).join('') + (legal.has('hint') ? `<button type="button" data-ga-world-surface class="side-btn hint" data-ga-action="hint"><b>Hint</b>free in Learn mode</button>` : '') + `<button type="button" data-ga-world-surface class="side-btn" data-ga-action="back"><b>Back</b>to the conditions</button>`;
     } else if (S.mode === 'plan' || S.mode === 'item' || S.mode === 'report') {
       const items = S.mode === 'plan' ? C.EVENTS.find((e) => e.id === S.event).items : S.mode === 'item' ? V.DEF[V.cur(S).id].items : C.REPORTS.map((r) => r.text);
       const skip = { plan: ['plan-skip', 'Skip', 'no bonus, no risk'], item: ['back', 'Back', 'leave it for now'], report: ['report-skip', 'Skip', 'file nothing'] }[S.mode];
       t.innerHTML = S.order.slice(0, items.length).map((ix, i) => `<button type="button" class="opt w" data-ga-world-surface data-ga-action="${S.mode}-${i}">${key()}<span>${esc(items[ix])}</span></button>`).join('') +
+        (legal.has('hint') ? `<button type="button" data-ga-world-surface class="side-btn hint" data-ga-action="hint"><b>Hint</b>free in Learn mode</button>` : '') +
         `<button type="button" data-ga-world-surface class="side-btn" data-ga-action="${skip[0]}"><b>${skip[1]}</b>${skip[2]}</button>`;
     } else if (S.mode === 'pick') {
       if (S.hours > 0) n = S.queue.length;
@@ -149,6 +177,21 @@
     end.hidden = false;
   }
 
+  function codex(open) {
+    const el = $('#codex');
+    if (!open) { el.hidden = true; return; }
+    el.innerHTML = `<div class="codex-head"><h2>Lessons</h2><button type="button" class="ga-button" id="codex-close">Close</button></div>
+      <p>The whole syllabus as taught in Learn mode. Open any page to review it.</p>` +
+      V.LESSONS.map((l, i) => `<section><h3>${i + 1}. ${esc(l.title)} <small>(${esc(l.chapter)}, before ${esc(C.LEVELS[i].name)})</small></h3>${l.pages.map((pg) => `<details><summary>${esc(pg.title)} <span class="lo">${esc(pg.lo)}</span></summary>${pg.body.map((b) => b.startsWith('• ') ? `<p class="li">${esc(b.slice(2))}</p>` : `<p>${esc(b)}</p>`).join('')}<p class="example"><b>At Kestrel Bank:</b> ${esc(pg.example)}</p></details>`).join('')}</section>`).join('');
+    el.hidden = false;
+    $('#codex-close').focus();
+  }
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#lessons-btn')) codex(true);
+    else if (e.target.closest('#codex-close')) codex(false);
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#codex').hidden) { e.stopImmediatePropagation(); codex(false); } }, true);
+
   let lastMsg = null;
   function toast(S) {
     if (!S.msg || S.msg === lastMsg || params.has('fast')) { lastMsg = S.msg; return; }
@@ -162,9 +205,9 @@
 
   function fit() { const z = Math.max(0.7, Math.min(innerWidth / 1280, innerHeight / 800, 1.6)); document.documentElement.style.setProperty('--z', z); }
   addEventListener('resize', fit); fit();
-  const PROMPTS = { plan: 'Start here: choose one of the answers', pick: 'Next: test the highest-risk condition', card: 'Next: play the technique that exposes it', item: 'Next: pick the test input', retest: 'Next: decide how to retest the fix', report: 'Next: file the clearest report', retro: 'Next: choose an improvement' };
+  const PROMPTS = { choose: 'Start here: new to ISTQB? Pick this', lesson: 'Next: read the page, then answer the check', plan: 'Start here: choose one of the answers', pick: 'Next: test the highest-risk condition', card: 'Next: play the technique that exposes it', item: 'Next: pick the test input', retest: 'Next: decide how to retest the fix', report: 'Next: file the clearest report', retro: 'Next: choose an improvement' };
   function prompt(S) {
-    if (S.turn > 6 || K.api.status() !== 'playing' || !(S.mode === 'plan' || S.mode === 'pick')) return;
+    if (S.turn > 6 || K.api.status() !== 'playing' || !(S.mode === 'choose' || S.mode === 'lesson' || S.mode === 'plan' || S.mode === 'pick')) return;
     const acts = K.api.legalActions().filter((a) => !a.idle);
     let target = acts[0];
     if (S.mode === 'pick') target = acts.slice().sort((a, b) => { const q = (x) => S.queue.find((y) => 'cond-' + y.k === x.id); return q(b).L * q(b).I - q(a).L * q(a).I; })[0];
@@ -174,7 +217,8 @@
     tag.className = 'prompt'; tag.dataset.gaPrompt = target.id; tag.textContent = PROMPTS[S.mode] || 'Next';
     (el.querySelector(':scope > span:not(.key)') || el).append(tag);
   }
-  function render() { const S = K.S; mast(S); panel(S); tray(S); side(S); ending(S); toast(S); prompt(S); }
+  function render() { const S = K.S; $('#stage').classList.toggle('reading', S.mode === 'lesson'); mast(S); panel(S); tray(S); side(S); ending(S); toast(S); prompt(S);
+    const st = document.querySelector('#panel .step'); if (st && lastAct) st.setAttribute('data-ga-confirmed', lastAct); }
 
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-ga-restart]')) { K.api.reset(Math.floor(Math.random() * 1e6) + 1); return; }
@@ -182,13 +226,14 @@
     if (b && !b.disabled) K.api.step(b.getAttribute('data-ga-action'));
   });
   document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || !$('#codex').hidden) return;
     const n = Number(e.key);
     if (n >= 1 && n <= 9) {
       const btns = [...document.querySelectorAll('#panel .cond:not(:disabled)'), ...document.querySelectorAll('#tray [data-ga-action]:not(:disabled)')];
       const b = btns[n - 1];
       if (b) { e.preventDefault(); K.api.step(b.getAttribute('data-ga-action')); }
     }
+    if (e.key.toLowerCase() === 'h' && document.querySelector('[data-ga-action="hint"]')) K.api.step('hint');
     if (e.key.toLowerCase() === 'b') { const b = document.querySelector('[data-ga-action="back"]'); if (b) K.api.step('back'); }
   });
 

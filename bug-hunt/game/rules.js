@@ -2,6 +2,7 @@
 // Each rule that decides an outcome carries a knowledge ID (K…) from design/knowledge.json.
 (() => {
   const C = window.BUG_HUNT_CONTENT;
+  const LESSONS = window.BUG_HUNT_LESSONS || [];
   const DEF = Object.fromEntries(C.DEFECTS.map((d) => [d.id, d]));
   const START_CONF = 10;
   const ESCAPE_LIMIT = 12; // total impact of escaped defects that sinks the release
@@ -28,7 +29,8 @@
 
   function enterLevel(S, t) {
     const lv = C.LEVELS[S.level];
-    S.hours = lv.budget + (S.up.budget ? 2 : 0);
+    S.hours = lv.budget + (S.up.budget ? 2 : 0) + (S.learn ? 3 : 0);
+    S.hinted = false;
     S.levelCaught = [];
     const pool = C.DEFECTS.filter((d) => d.level === S.level && !d.forced);
     // clustered modules are drawn first
@@ -46,6 +48,19 @@
     const wrongs = shuffle([0, 1, 2, 3].filter((i) => i !== ev.right), t).slice(0, 2);
     S.order = shuffle([ev.right, ...wrongs], t);
     S.mode = 'plan';
+    if (S.up.auto && S.level >= 3 && !S.toolHit) {
+      // K21: automation needs maintenance. A UI change breaks scripts once.
+      S.toolHit = true; S.hours = Math.max(1, S.hours - 1);
+      say(S, 'bad', 'UI changed: automated scripts broke (−1 h)', 'A risk of test automation is the effort to maintain test scripts (FL-6.2.1).', 'FL-6.2.1');
+    }
+  }
+
+  // Learn mode: a lesson before each level, one check question per page.
+  function startLesson(S, t) {
+    if (!LESSONS[S.level]) return enterLevel(S, t);
+    S.lesson = { page: 0, answered: null };
+    S.order = shuffle([0, 1, 2], t);
+    S.mode = 'lesson';
   }
 
   function closeLevel(S, t) {
@@ -85,20 +100,27 @@
   window.GAME_RULES = {
     init(seed, t) {
       const S = {
-        mode: 'plan', level: 0, hours: 0, conf: START_CONF, queue: [], cur: null, hand: [], order: [0, 1, 2, 3],
+        mode: 'choose', learn: false, lesson: null, quiz: { right: 0, total: 0 }, hinted: false, level: 0, hours: 0, conf: START_CONF, queue: [], cur: null, hand: [], order: [0, 1, 2, 3],
         used: {}, caught: [], levelCaught: [], residual: [], escaped: [], escapedImpact: 0, cluster: {}, carry: {}, up: {},
         events: [], event: null, retro: [], pending: null, fallacy: false, nextK: 1, feed: [], msg: null, wrong: 0, stats: { right: 0, wrongCard: 0, wrongItem: 0 },
       };
-      enterLevel(S, t);
       say(S, 'info', 'Release night at Kestrel Bank', 'Release 4.2 goes live after six test levels. You can’t test everything, so spend your hours where the risk is.', 'FL-1.3.1');
       return S;
     },
 
     actions(S) {
       const A = [];
+      if (S.mode === 'choose') return [{ id: 'mode-learn' }, { id: 'mode-play', idle: true }];
+      if (S.mode === 'lesson') {
+        if (S.lesson.answered === null) { for (let i = 0; i < 3; i++) A.push({ id: 'quiz-' + i }); }
+        else A.push({ id: 'lesson-next' });
+        A.push({ id: 'lesson-skip', idle: true });
+        return A;
+      }
       if (S.mode === 'plan' || S.mode === 'item' || S.mode === 'report') {
         const n = S.mode === 'plan' ? 3 : S.mode === 'report' ? C.REPORTS.length : 4;
         for (let i = 0; i < n; i++) A.push({ id: `${S.mode}-${i}` });
+        if (S.mode === 'item' && S.learn && !S.hinted) A.push({ id: 'hint' });
         A.push(S.mode === 'item' ? { id: 'back', idle: true } : { id: S.mode + '-skip', idle: true });
       } else if (S.mode === 'pick') {
         if (S.hours > 0) for (const q of S.queue) A.push({ id: 'cond-' + q.k, at: q.k });
@@ -106,6 +128,7 @@
       } else if (S.mode === 'card') {
         const q = cur(S);
         for (const id of S.hand) if (costOf(S, id) + (q.late ? q.extra : 0) <= S.hours) A.push({ id: 'card-' + id, at: id });
+        if (S.learn && !S.hinted) A.push({ id: 'hint' });
         A.push({ id: 'back', idle: true });
       } else if (S.mode === 'retest') {
         const c = S.up.auto ? 1 : 2;
@@ -121,6 +144,33 @@
 
     apply(S, a, t) {
       const id = a.id;
+      if (S.mode === 'choose') {
+        S.learn = id === 'mode-learn';
+        if (S.learn) { say(S, 'info', 'Learn mode', 'A short lesson comes before each level. In play you get free hints, 3 extra hours per level and no confidence loss for a wrong technique.', 'FL-1.1.1'); startLesson(S, t); }
+        else { say(S, 'info', 'Exam drill', 'No lessons, no hints. Six levels between you and go-live.', 'FL-1.3.1'); enterLevel(S, t); }
+        return;
+      }
+      if (S.mode === 'lesson') {
+        const lesson = LESSONS[S.level]; const pg = lesson.pages[S.lesson.page];
+        if (id === 'lesson-skip') { enterLevel(S, t); return; }
+        if (id === 'lesson-next') {
+          S.lesson.page += 1; S.lesson.answered = null; S.order = shuffle([0, 1, 2], t);
+          if (S.lesson.page >= lesson.pages.length) { say(S, 'info', 'Lesson done: now apply it', `${lesson.title}. Use the Lessons button to look anything up again.`, pg.lo); enterLevel(S, t); }
+          return;
+        }
+        const pick = S.order[Number(id.split('-')[1])];
+        S.lesson.answered = pick;
+        S.quiz.total += 1;
+        if (pick === pg.check.right) { S.quiz.right += 1; say(S, 'good', 'Correct', pg.check.why, pg.lo); }
+        else say(S, 'bad', 'Not quite', `Answer: ${pg.check.items[pg.check.right]}. ${pg.check.why}`, pg.lo);
+        return;
+      }
+      if (id === 'hint') {
+        const d = DEF[cur(S).id];
+        S.hinted = true;
+        say(S, 'info', 'Hint', S.mode === 'card' ? d.clue : `${C.CARDS[d.card].name}: ${C.CARDS[d.card].tip} ${d.clue}`, C.CARDS[d.card].lo);
+        return;
+      }
       if (S.mode === 'plan') {
         const ev = C.EVENTS.find((e) => e.id === S.event);
         if (id === 'plan-skip') { S.mode = 'pick'; say(S, 'info', 'Planning skipped', 'No estimate, no bonus. ' + ev.why, ev.lo); return; }
@@ -139,6 +189,7 @@
         }
         const q = S.queue.find((x) => 'cond-' + x.k === id);
         S.cur = q.k;
+        S.hinted = false;
         const lv = C.LEVELS[S.level];
         const d = DEF[q.id];
         const others = shuffle(lv.hand.filter((c) => c !== d.card), t).slice(0, 4);
@@ -160,7 +211,8 @@
           say(S, 'info', `${C.CARDS[card].name}: right technique`, (wasWorn ? 'This test is worn, so fresh test data cost +1 h (principle 5: tests wear out). ' : '') + (q.late ? 'Found late: this requirement defect now costs +2 h to chase (principle 3). ' : '') + 'Now pick the test input or coverage item.', C.CARDS[card].lo);
         } else {
           // K1: the wrong technique runs green while the defect stays hidden.
-          S.conf -= 1; S.stats.wrongCard++;
+          if (!S.learn) S.conf -= 1;
+          S.stats.wrongCard++;
           say(S, 'bad', 'Test passed. The defect is still there.', `${C.CARDS[card].name} can’t expose this one. ${d.clue} A passing test doesn’t prove there are no defects (principle 1).`, 'FL-1.3.1');
           if (S.hours <= 0) { S.cur = null; S.mode = 'pick'; }
         }
@@ -232,12 +284,7 @@
           say(S, 'info', `Retrospective: ${r.name}`, r.text, r.lo);
         }
         S.level += 1;
-        enterLevel(S, t);
-        if (S.up.auto && S.level >= 3 && !S.toolHit) {
-          // K12: automation needs maintenance. A UI change breaks scripts once.
-          S.toolHit = true; S.hours = Math.max(1, S.hours - 1);
-          say(S, 'bad', 'UI changed: automated scripts broke (−1 h)', 'A risk of test automation is the effort to maintain test scripts (FL-6.2.1).', 'FL-6.2.1');
-        }
+        if (S.learn) startLesson(S, t); else enterLevel(S, t);
       }
     },
 
@@ -251,6 +298,6 @@
     tags() { return []; },
 
     // Helpers the view reads (pure).
-    view: { costOf, worn, DEF, ESCAPE_LIMIT, START_CONF, cur },
+    view: { costOf, worn, DEF, ESCAPE_LIMIT, START_CONF, cur, LESSONS },
   };
 })();

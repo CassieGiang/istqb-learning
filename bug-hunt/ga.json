@@ -9,7 +9,7 @@
   "entry": "game/index.html",
   "domain": "software testing (ISTQB CTFL v4.0.1)",
   "knowledgeGoal": "Choose the test technique, test level and timing that expose each defect at the lowest cost, following the ISTQB CTFL v4.0.1 syllabus.",
-  "minutes": 25,
+  "minutes": 30,
   "viewport": {
     "width": 1280,
     "height": 800
@@ -51,7 +51,7 @@
     "line": "code"
   },
   "onboarding": {
-    "firstAction": "plan-0"
+    "firstAction": "mode-learn"
   },
   "notext": {
     "textDriven": true

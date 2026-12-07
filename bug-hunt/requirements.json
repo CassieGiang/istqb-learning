@@ -1,15 +1,99 @@
 {
   "version": 1,
   "frozen": true,
-  "userWords": "now setup a game for learning quality assurance. istqb stuff\n[clarify reply]\nWhat do you do in each round = Bug Hunt deck (Recommended)\nHow much of the syllabus = all chapters in detail\nWhich setting = A bank's test lab (Recommended)\nWhich visual style pack = Bold Comic (Recommended)\n[options chosen]\nBug Hunt deck: Card roguelite. Each test technique is a card (BVA, EP, decision table, review, exploratory…) and only the right one catches a given defect. Catching it early costs less, and a test you reuse stops finding bugs.\nA bank's test lab: Transfers, card limits, loan approvals and login lockouts. Good practice for your banking QA goal.\nBold Comic: Punchy outlines and big readable cards. Suits a card game.",
+  "userWords": "now setup a game for learning quality assurance. istqb stuff\n[clarify reply]\nWhat do you do in each round = Bug Hunt deck (Recommended)\nHow much of the syllabus = all chapters in detail\nWhich setting = A bank's test lab (Recommended)\nWhich visual style pack = Bold Comic (Recommended)\n[options chosen]\nBug Hunt deck: Card roguelite. Each test technique is a card (BVA, EP, decision table, review, exploratory…) and only the right one catches a given defect. Catching it early costs less, and a test you reuse stops finding bugs.\nA bank's test lab: Transfers, card limits, loan approvals and login lockouts. Good practice for your banking QA goal.\nBold Comic: Punchy outlines and big readable cards. Suits a card game.\n[round 01]\nwhen done, i also need a version that actually teaches me from zero. i want to relearn it all\ni also enabled pages so that i can play from repo pages",
   "requirements": [
-    { "id": "R1", "source": "user", "quote": "istqb stuff", "text": "Every outcome-deciding rule and every encounter traces to an ISTQB CTFL v4.0.1 learning objective shown to the player.", "check": { "kind": "visual" } },
-    { "id": "R2", "source": "user", "quote": "Bug Hunt deck", "text": "The player plays technique cards against defects; only the matching technique exposes a defect, and the wrong one passes while the defect stays.", "check": { "kind": "play" } },
-    { "id": "R3", "source": "user", "quote": "Catching it early costs less", "text": "Requirement defects not reviewed in the requirements level come back in system testing with higher impact and +2 h cost.", "check": { "kind": "play" } },
-    { "id": "R4", "source": "user", "quote": "a test you reuse stops finding bugs", "text": "A technique used twice already costs +1 h (tests wear out) until refreshed.", "check": { "kind": "play" } },
-    { "id": "R5", "source": "user", "quote": "all chapters in detail", "text": "All six syllabus chapters drive play: principles and test activities (1), levels, types, confirmation/regression, maintenance (2), static testing and reviews (3), techniques incl. coverage items (4), planning, estimation, risk, reports (5), tools and automation (6).", "check": { "kind": "visual" } },
-    { "id": "R6", "source": "user", "quote": "A bank's test lab", "text": "All defects are set in a fictional bank's features: transfers, cards, loans, savings, online banking.", "check": { "kind": "visual" } },
-    { "id": "R7", "source": "user", "quote": "Bold Comic", "text": "The game uses the Bold Comic pack: Anton display type, thick ink outlines, halftone, spot inks.", "check": { "kind": "visual" } },
-    { "id": "R8", "source": "harness", "assumed": true, "text": "English only, desktop with mouse and keyboard; a run ends at go-live with a test completion report and a retry.", "check": { "kind": "play" } }
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "istqb stuff",
+      "text": "Every outcome-deciding rule and every encounter traces to an ISTQB CTFL v4.0.1 learning objective shown to the player.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "Bug Hunt deck",
+      "text": "The player plays technique cards against defects; only the matching technique exposes a defect, and the wrong one passes while the defect stays.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R3",
+      "source": "user",
+      "quote": "Catching it early costs less",
+      "text": "Requirement defects not reviewed in the requirements level come back in system testing with higher impact and +2 h cost.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R4",
+      "source": "user",
+      "quote": "a test you reuse stops finding bugs",
+      "text": "A technique used twice already costs +1 h (tests wear out) until refreshed.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R5",
+      "source": "user",
+      "quote": "all chapters in detail",
+      "text": "All six syllabus chapters drive play: principles and test activities (1), levels, types, confirmation/regression, maintenance (2), static testing and reviews (3), techniques incl. coverage items (4), planning, estimation, risk, reports (5), tools and automation (6).",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R6",
+      "source": "user",
+      "quote": "A bank's test lab",
+      "text": "All defects are set in a fictional bank's features: transfers, cards, loans, savings, online banking.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R7",
+      "source": "user",
+      "quote": "Bold Comic",
+      "text": "The game uses the Bold Comic pack: Anton display type, thick ink outlines, halftone, spot inks.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R8",
+      "source": "harness",
+      "assumed": true,
+      "text": "English only, desktop with mouse and keyboard; a run ends at go-live with a test completion report and a retry.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R9",
+      "source": "user",
+      "quote": "a version that actually teaches me from zero. i want to relearn it all",
+      "round": "01",
+      "text": "A Learn mode teaches the full CTFL syllabus from zero: a lesson before each test level with a check question on every page, free hints, gentler penalties, and a Lessons codex available at any time.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R10",
+      "source": "user",
+      "quote": "i can play from repo pages",
+      "round": "01",
+      "text": "The game is playable from the repository's GitHub Pages site root.",
+      "check": {
+        "kind": "play"
+      }
+    }
   ]
 }

@@ -16,7 +16,14 @@ All six syllabus chapters are in play. Every outcome cites its learning objectiv
 
 ### Play
 
-Open `bug-hunt/game/index.html` through any static server, for example:
+**Online:** https://cassiegiang.github.io/istqb-learning/ (GitHub Pages)
+
+Two modes on the first screen:
+
+- **Learn from zero**: a short illustrated lesson before each test level (37 pages covering all six chapters, each with a check question), then you apply it on bank defects with free hints, extra hours and no confidence penalty for a wrong technique. The **Lessons** button opens every lesson at any time.
+- **Exam drill**: no lessons or hints. Use it to test yourself.
+
+Locally, open `bug-hunt/game/index.html` through any static server, for example:
 
 ```sh
 cd bug-hunt/game && python -m http.server 8000
@@ -25,10 +32,11 @@ cd bug-hunt/game && python -m http.server 8000
 
 With Game-Anything installed: `npx ga serve bug-hunt`. Add `?seed=42` to replay a run.
 
-Keys: 1–9 choose, B goes back, Esc pauses, R restarts after a run.
+Keys: 1–9 choose, H hint (Learn mode), B goes back, Esc pauses, R restarts after a run.
 
 ### Files
 
+- `game/lessons.js`: the Learn mode lessons, one per test level
 - `game/content.js`: cards, levels, the 35 bank defects, planning events, reports, retrospectives
 - `game/rules.js`: pure seeded rules (Game-Anything kernel)
 - `game/main.js`, `game/style.css`, `game/index.html`: the Bold Comic view
